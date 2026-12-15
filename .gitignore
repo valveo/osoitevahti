@@ -1,0 +1,6 @@
+*.dpapi
+*.pem
+*.key
+*.pfx
+*.p12
+*.zip

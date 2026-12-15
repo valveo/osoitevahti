@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Osoitevahti",
+  "version": "0.3.0",
+  "description": "Tarkistaa pankkien ja viranomaisten verkkosivuosoitteita paikallisesti.",
+  "permissions": [
+    "webNavigation",
+    "tabs"
+  ],
+  "background": {
+    "scripts": [
+      "integrity.js",
+      "addresses.js",
+      "background.js"
+    ],
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Osoitevahti",
+    "default_popup": "popup.html"
+  }
+}

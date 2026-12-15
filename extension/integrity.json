@@ -1,0 +1,13 @@
+{
+  "files": {
+    "addresses.js": "PD5WxS67c74BoFgOw/2uyEmJJhgURqdkQG0ahsCNtZg=",
+    "background.js": "9jZNX85+pzWTB91rEOakYsWI5WcrTEltD87GFFG+2jA=",
+    "integrity.js": "WKOqbi1LMFFWBAdxds3gMT2g4exCoKVuIbZ42fGwQuA=",
+    "manifest.json": "vGlIIqQKC7Vz4LmkFSqRYw+N2LE6K4vdDiQl6vGlbqU=",
+    "popup.css": "W5RQTBZR7E790sk40INxN/Yl+YPCmNJPUr7oy3PIK94=",
+    "popup.html": "6EGjR5XtymZeiUjOV/2oDEvAHzmPJB1Y79nVs7LJ5gI=",
+    "popup.js": "NrBTnDEuhqHpxetujdS/I1HaGk4I/eJJ9MAxrav8a4k=",
+    "services.json": "M71czbKWJEbIIvVIFcpLKvyiacm9SReIyZNPBEFtFOk="
+  },
+  "signature": "6zhbci5rjGyDpffKnvLxXtIfWqD2Wtx0BMAtvf8zjuQ7XNdHSdnMTiXxNbUTeYuD7pfL8MQGHYInjoaYGPBzAg=="
+}

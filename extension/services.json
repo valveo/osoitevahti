@@ -1,0 +1,113 @@
+[
+  {
+    "name": "POP Pankki",
+    "home": "https://www.poppankki.fi/",
+    "origins": [
+      "https://www.poppankki.fi",
+      "https://verkkopankki.poppankki.fi"
+    ]
+  },
+  {
+    "name": "Ålandsbanken",
+    "home": "https://online.alandsbanken.fi/ebank/auth/initLogin.do?language=1",
+    "origins": [
+      "https://online.alandsbanken.fi"
+    ]
+  },
+  {
+    "name": "Aktia",
+    "home": "https://www.aktia.fi/fi",
+    "origins": [
+      "https://www.aktia.fi",
+      "https://verkkopankki.aktia.fi"
+    ]
+  },
+  {
+    "name": "Danske Bank",
+    "home": "https://danskebank.fi/sinulle",
+    "origins": [
+      "https://danskebank.fi",
+      "https://ebank.danskebank.fi",
+      "https://shared-logon.danskebank.com"
+    ]
+  },
+  {
+    "name": "OP",
+    "home": "https://www.op.fi/",
+    "origins": [
+      "https://op.fi",
+      "https://www.op.fi"
+    ]
+  },
+  {
+    "name": "Suomi.fi",
+    "home": "https://www.suomi.fi/etusivu",
+    "origins": [
+      "https://www.suomi.fi"
+    ]
+  },
+  {
+    "name": "Verohallinto",
+    "home": "https://www.vero.fi/tietoaomaverosta",
+    "origins": [
+      "https://www.vero.fi"
+    ]
+  },
+  {
+    "name": "Kela",
+    "home": "https://www.kela.fi/omakela",
+    "origins": [
+      "https://www.kela.fi"
+    ]
+  },
+  {
+    "name": "Nordea",
+    "home": "https://www.nordea.fi/",
+    "origins": [
+      "https://www.nordea.fi",
+      "https://netbank.nordea.fi",
+      "https://corporate.nordea.fi"
+    ]
+  },
+  {
+    "name": "S-Pankki",
+    "home": "https://www.s-pankki.fi/",
+    "origins": [
+      "https://www.s-pankki.fi",
+      "https://online.s-pankki.fi"
+    ]
+  },
+  {
+    "name": "Säästöpankki",
+    "home": "https://www.saastopankki.fi/",
+    "origins": [
+      "https://www.saastopankki.fi",
+      "https://verkkopankki.saastopankki.fi"
+    ]
+  },
+  {
+    "name": "OmaSp",
+    "home": "https://www.omasp.fi/",
+    "origins": [
+      "https://www.omasp.fi",
+      "https://www4.omasp.fi",
+      "https://verkkopankki.omasp.fi"
+    ]
+  },
+  {
+    "name": "Traficom",
+    "home": "https://www.traficom.fi/fi/asioi-kanssamme/oma-asiointi-palvelu",
+    "origins": [
+      "https://www.traficom.fi",
+      "https://asiointi.traficom.fi"
+    ]
+  },
+  {
+    "name": "Poliisi",
+    "home": "https://asiointi.poliisi.fi/fi",
+    "origins": [
+      "https://poliisi.fi",
+      "https://asiointi.poliisi.fi"
+    ]
+  }
+]
