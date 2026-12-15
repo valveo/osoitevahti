@@ -3,6 +3,12 @@
   "name": "Osoitevahti",
   "version": "0.3.0",
   "description": "Tarkistaa pankkien ja viranomaisten verkkosivuosoitteita paikallisesti.",
+  "minimum_chrome_version": "137",
+  "browser_specific_settings": {
+    "gecko": {
+      "strict_min_version": "129.0"
+    }
+  },
   "permissions": [
     "webNavigation",
     "tabs"

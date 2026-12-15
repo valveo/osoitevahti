@@ -1,13 +1,13 @@
 {
   "files": {
-    "addresses.js": "PD5WxS67c74BoFgOw/2uyEmJJhgURqdkQG0ahsCNtZg=",
-    "background.js": "9jZNX85+pzWTB91rEOakYsWI5WcrTEltD87GFFG+2jA=",
+    "addresses.js": "ubTKVm6F9Z0//DuoHdmosXJfdsH8undn7Y3Z0yacfpw=",
+    "background.js": "QaJJ38B9Ns2Jg5yKWjaH9ufLJ0bVepBrH9pVbhOKAfE=",
     "integrity.js": "WKOqbi1LMFFWBAdxds3gMT2g4exCoKVuIbZ42fGwQuA=",
-    "manifest.json": "vGlIIqQKC7Vz4LmkFSqRYw+N2LE6K4vdDiQl6vGlbqU=",
-    "popup.css": "W5RQTBZR7E790sk40INxN/Yl+YPCmNJPUr7oy3PIK94=",
-    "popup.html": "6EGjR5XtymZeiUjOV/2oDEvAHzmPJB1Y79nVs7LJ5gI=",
-    "popup.js": "NrBTnDEuhqHpxetujdS/I1HaGk4I/eJJ9MAxrav8a4k=",
-    "services.json": "M71czbKWJEbIIvVIFcpLKvyiacm9SReIyZNPBEFtFOk="
+    "manifest.json": "+vjBK2a8EaHatWg5ZE68Clr+0wIXuetmd3Ta8FfX2fw=",
+    "popup.css": "1CHW14Hxb/wMpZfuHQwNhHBxYsTDduZ1NXs0dr4Pc6M=",
+    "popup.html": "lviHRICXLRD0E8g5JcW8OOiKNaUzvhSNpa2JKUSw8dE=",
+    "popup.js": "piR/kNilsIE7l5rVGtpmFgg5YGGxA78stttF2HmVUrM=",
+    "services.json": "7Sr4mOJvACytTjDe6yNQBto31v+99qz/86kGcenlaL4="
   },
-  "signature": "6zhbci5rjGyDpffKnvLxXtIfWqD2Wtx0BMAtvf8zjuQ7XNdHSdnMTiXxNbUTeYuD7pfL8MQGHYInjoaYGPBzAg=="
+  "signature": "Z5xd/HM9OijETxgICpeIeLxI8T7hvvrpir2p/TkEBKFT30ETP8/zetUqgTSOrvVTCFySBv11S9iS/+6N0Bw5Bw=="
 }

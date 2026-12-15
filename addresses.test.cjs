@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 require("./extension/addresses.js");
+const { domainToASCII } = require("node:url");
 const services = require("./extension/services.json");
 
 for (const [url, status] of [
@@ -51,9 +52,74 @@ for (const [url, status] of [
   ["https://asiointi.poliisi.fi/fi", "verified"],
   ["https://asiointi.poliisi.fi.example.com/fi", "warning"],
   ["https://www.nordea.fi@example.com/", "warning"],
-  ["https://tuntematon.nordea.fi/", "warning"],
+  ["https://tuntematon.nordea.fi/", "related"],
+  // Organisaation omat verkkotunnukset, joita ei ole erikseen listattu
+  ["https://asiointi.kela.fi/", "related"],
+  ["https://tunnistus.suomi.fi/", "related"],
+  ["https://nordea.fi/", "related"],
+  ["https://www.danskebank.fi/", "related"],
+  ["https://vero.fi/", "related"],
+  ["http://asiointi.kela.fi/", "warning"],
+  // Tavallisia sivustoja, jotka eivät saa aiheuttaa varoitusta
+  ["https://www.shop.fi/", "unknown"],
+  ["https://www.laptop.fi/", "unknown"],
+  ["https://op.gg/", "unknown"],
+  ["https://www.suomi24.fi/", "unknown"],
+  ["https://www.suomenpankki.fi/", "unknown"],
+  ["https://www.handelsbanken.fi/", "unknown"],
+  ["https://www.norden.org/", "unknown"],
+  ["https://www.opetus.fi/", "unknown"],
+  ["https://veroilmoitus-ohje.fi/", "unknown"],
+  ["https://www.kelaus.fi/", "unknown"],
+  ["https://www.veronica.fi/", "unknown"],
+  ["https://www.popmusic.fi/", "unknown"],
+  ["https://www.kanta.fi/", "unknown"],
+  // Tyypillisiä kalasteluosoitteita
+  ["https://nordea-fi.com/", "warning"],
+  ["https://op-verkkopankki.com/", "warning"],
+  ["https://www.0p.fi/", "warning"],
+  ["https://verkkopankki.0p.fi/", "warning"],
+  [`https://${domainToASCII("nоrdеа.fi")}/`, "warning"],
+  [`https://${domainToASCII("säästöpankki.com")}/`, "warning"],
+  ["https://nordae.fi/", "warning"],
+  ["https://nordeaa.com/", "warning"],
+  ["https://danskebnak.com/", "warning"],
+  ["https://s-pankki-login.com/", "warning"],
+  ["https://kela-fi.net/", "warning"],
+  ["https://omakela-tunnistus.com/", "warning"],
+  ["https://suomifi-tunnistus.com/", "warning"],
+  ["https://vero-palautus.com/", "warning"],
+  ["https://op.fi.evil.com/", "warning"],
+  ["https://po1iisi.fi/", "warning"],
+  ["https://traficon.fi/", "warning"],
+  ["https://alandsbanken.com/", "warning"],
+  ["https://aktia-login.com/", "warning"],
+  ["https://omasp-tunnistus.com/", "warning"],
+  ["https://pop-pankki.com/", "warning"],
+  ["https://kirjaudu@nordea-tunnistus.example/", "warning"],
+  ["https://nordea%2Efi@example.com/", "warning"],
 ]) {
   test(`${url} → ${status}`, () => {
     assert.equal(checkAddress(url, services).status, status);
   });
 }
+
+for (const [url, reason] of [
+  ["http://www.op.fi/", "insecure"],
+  ["https://www.op.fi:8080/", "port"],
+  ["https://user@www.op.fi/", "credentials"],
+  ["https://nordea-fi.com/", "lookalike"],
+]) {
+  test(`${url} → ${reason}`, () => {
+    assert.equal(checkAddress(url, services).reason, reason);
+  });
+}
+
+test("Every service owns the hosts of its origins", () => {
+  for (const service of services) {
+    for (const origin of service.origins) {
+      const { hostname } = new URL(origin);
+      assert.ok(service.domains.some(domain => hostname === domain || hostname.endsWith("." + domain)), origin);
+    }
+  }
+});

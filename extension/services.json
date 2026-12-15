@@ -5,6 +5,15 @@
     "origins": [
       "https://www.poppankki.fi",
       "https://verkkopankki.poppankki.fi"
+    ],
+    "domains": [
+      "poppankki.fi"
+    ],
+    "brands": [
+      "poppankki"
+    ],
+    "tokens": [
+      "pop"
     ]
   },
   {
@@ -12,6 +21,12 @@
     "home": "https://online.alandsbanken.fi/ebank/auth/initLogin.do?language=1",
     "origins": [
       "https://online.alandsbanken.fi"
+    ],
+    "domains": [
+      "alandsbanken.fi"
+    ],
+    "brands": [
+      "alandsbanken"
     ]
   },
   {
@@ -20,6 +35,12 @@
     "origins": [
       "https://www.aktia.fi",
       "https://verkkopankki.aktia.fi"
+    ],
+    "domains": [
+      "aktia.fi"
+    ],
+    "brands": [
+      "aktia"
     ]
   },
   {
@@ -29,6 +50,16 @@
       "https://danskebank.fi",
       "https://ebank.danskebank.fi",
       "https://shared-logon.danskebank.com"
+    ],
+    "domains": [
+      "danskebank.fi",
+      "danskebank.com"
+    ],
+    "brands": [
+      "danskebank"
+    ],
+    "tokens": [
+      "danske"
     ]
   },
   {
@@ -37,6 +68,16 @@
     "origins": [
       "https://op.fi",
       "https://www.op.fi"
+    ],
+    "domains": [
+      "op.fi"
+    ],
+    "brands": [
+      "osuuspankki",
+      "opverkkopankki"
+    ],
+    "tokens": [
+      "op"
     ]
   },
   {
@@ -44,6 +85,15 @@
     "home": "https://www.suomi.fi/etusivu",
     "origins": [
       "https://www.suomi.fi"
+    ],
+    "domains": [
+      "suomi.fi"
+    ],
+    "brands": [
+      "suomifi"
+    ],
+    "tokens": [
+      "suomi"
     ]
   },
   {
@@ -51,6 +101,16 @@
     "home": "https://www.vero.fi/tietoaomaverosta",
     "origins": [
       "https://www.vero.fi"
+    ],
+    "domains": [
+      "vero.fi"
+    ],
+    "brands": [
+      "omavero",
+      "verohallinto"
+    ],
+    "tokens": [
+      "vero"
     ]
   },
   {
@@ -58,6 +118,15 @@
     "home": "https://www.kela.fi/omakela",
     "origins": [
       "https://www.kela.fi"
+    ],
+    "domains": [
+      "kela.fi"
+    ],
+    "brands": [
+      "omakela"
+    ],
+    "tokens": [
+      "kela"
     ]
   },
   {
@@ -67,6 +136,12 @@
       "https://www.nordea.fi",
       "https://netbank.nordea.fi",
       "https://corporate.nordea.fi"
+    ],
+    "domains": [
+      "nordea.fi"
+    ],
+    "brands": [
+      "nordea"
     ]
   },
   {
@@ -75,6 +150,12 @@
     "origins": [
       "https://www.s-pankki.fi",
       "https://online.s-pankki.fi"
+    ],
+    "domains": [
+      "s-pankki.fi"
+    ],
+    "brands": [
+      "spankki"
     ]
   },
   {
@@ -83,6 +164,12 @@
     "origins": [
       "https://www.saastopankki.fi",
       "https://verkkopankki.saastopankki.fi"
+    ],
+    "domains": [
+      "saastopankki.fi"
+    ],
+    "brands": [
+      "saastopankki"
     ]
   },
   {
@@ -92,6 +179,12 @@
       "https://www.omasp.fi",
       "https://www4.omasp.fi",
       "https://verkkopankki.omasp.fi"
+    ],
+    "domains": [
+      "omasp.fi"
+    ],
+    "brands": [
+      "omasp"
     ]
   },
   {
@@ -100,6 +193,12 @@
     "origins": [
       "https://www.traficom.fi",
       "https://asiointi.traficom.fi"
+    ],
+    "domains": [
+      "traficom.fi"
+    ],
+    "brands": [
+      "traficom"
     ]
   },
   {
@@ -108,6 +207,12 @@
     "origins": [
       "https://poliisi.fi",
       "https://asiointi.poliisi.fi"
+    ],
+    "domains": [
+      "poliisi.fi"
+    ],
+    "brands": [
+      "poliisi"
     ]
   }
 ]

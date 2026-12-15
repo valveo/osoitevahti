@@ -6,6 +6,7 @@ const api = globalThis.browser ?? chrome;
 const badges = {
   broken: { text: "ERR", color: "#a52822" },
   verified: { text: "✓", color: "#176343" },
+  related: { text: "✓", color: "#4b6b5d" },
   warning: { text: "!", color: "#a52822" },
   unknown: { text: "", color: "#52525b" },
 };
