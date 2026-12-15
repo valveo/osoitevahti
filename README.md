@@ -10,7 +10,14 @@ Firefoxin ja Chromium-selainten Manifest V3 -selainlaajennus. Osoitteet tarkiste
 
 ## Mitä merkki kertoo
 
-Vihreä merkki kertoo, että nykyinen HTTPS-alkuperä vastaa ylläpidettyä osoitelistaa. Varoitus on osoitteeseen perustuva vihje mahdollisesta jäljitelmästä. Harmaa tila tarkoittaa, että osoitetta ei voitu varmentaa. Vihreä merkki ei arvioi sivun sisältöä, kirjautumispyynnön aitoutta tai TLS-varoituksen ohittamista. Tunnistautumisen erilliset osoitteet voivat näkyä harmaana.
+- **Vihreä ✓** – nykyinen HTTPS-alkuperä on ylläpidetyllä asiointiosoitteiden listalla.
+- **Harmaanvihreä ✓** – osoite kuuluu listatun organisaation omaan verkkotunnukseen (esim. `asiointi.kela.fi`), mutta sitä ei ole erikseen listattu asiointipalveluksi.
+- **Punainen !** – osoite muistuttaa listattua palvelua mutta ei kuulu sille, tai organisaation osoitteessa on salaamaton yhteys, poikkeava portti tai piilotettu käyttäjätunnus.
+- **Ei merkkiä** – osoitetta ei voitu varmentaa.
+
+Jäljitelmien tunnistus vertaa osoitetta organisaatioiden verkkotunnuksiin ja brändinimiin. Se tunnistaa mm. kansainvälistetyt (punycode) homoglyfiosoitteet, numeroilla korvatut kirjaimet (`0p.fi`), yhden merkin kirjoitusvirheet (`nordae.fi`), verkkotunnuksen toisen domainin sisällä (`op.fi.example.com`, `nordea-fi.com`) sekä lyhyet nimet yhdessä kirjautumiseen viittaavan sanan kanssa (`op-verkkopankki.com`). Tunnistus on vihje eikä takuu: tuntematon osoite ilman merkkiä ei ole turvallinen. Vihreä merkki ei arvioi sivun sisältöä, kirjautumispyynnön aitoutta tai TLS-varoituksen ohittamista.
+
+`services.json`-tiedoston kentät: `origins` on varmennetut asiointiosoitteet, `domains` organisaation omat verkkotunnukset, `brands` vähintään viiden merkin tunnusomaiset nimet, joita etsitään osoitteesta, ja `tokens` lyhyet nimet, jotka varoittavat vain kirjautumiseen viittaavan sanan kanssa.
 
 Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmäisen listan lähteet
 
@@ -37,7 +44,7 @@ Osoitelista on tiedostossa `extension/services.json`. Julkaisua ennen on tarkist
 
 Käytä Node.js 24:ää tai uudempaa. Aja luotettavassa projektikopiossa `node release.cjs` ennen asennusta. Se vertaa extension-kansion tiedostoja allekirjoitettuun luetteloon ja tarkistaa Ed25519-allekirjoituksen avaimella `release.pub`. Myös uusi ylimääräinen tiedosto keskeyttää tarkistuksen. Säilytä julkinen avain ja tarkistin erikseen luotettavassa paikassa. Tarkista lataamasi ZIP-paketin SHA-256 luotettavasta lähteestä ennen sen sisältämien komentojen ajamista.
 
-Laajennus tarkistaa luettelon allekirjoituksen ja lueteltujen tiedostojen SHA-256-tiivisteet osoitteen tarkistamisen ja ponnahdusikkunan avaamisen yhteydessä. Virheestä kertoo ERR-merkki tai ponnahdusikkunan virheilmoitus. Myös selaimen puuttuva Ed25519-tuki estää varmennuksen. Lataa laajennus uudelleen, kun olet palauttanut ehjän kopion.
+Laajennus tarkistaa luettelon allekirjoituksen ja lueteltujen tiedostojen SHA-256-tiivisteet osoitteen tarkistamisen ja ponnahdusikkunan avaamisen yhteydessä. Virheestä kertoo ERR-merkki tai ponnahdusikkunan virheilmoitus. Myös selaimen puuttuva Ed25519-tuki estää varmennuksen, joten manifest vaatii Chrome 137:n tai Firefox 129:n. Lataa laajennus uudelleen, kun olet palauttanut ehjän kopion.
 
 Pakkaamattoman laajennuksen oma tarkistus voidaan poistaa muuttamalla suoritettavaa koodia. Tarkistus ei myöskään estä aiemman allekirjoitetun version palauttamista. Selaimen valvoma jakelu tarvitsee erikseen allekirjoitetun selainpaketin.
 
@@ -55,4 +62,4 @@ Allekirjoitus kattaa kaikki extension-kansion tiedostot paitsi allekirjoitusluet
 
 ## Testit
 
-Aja `node --test` projektin juuresta. Testit kattavat osoitevertailun ja eheystarkistuksen ilman selainta.
+Aja `node --test` projektin juuresta. Testit kattavat osoitevertailun, tunnetut kalasteluosoitemallit, tavallisten sivustojen väärät hälytykset ja eheystarkistuksen ilman selainta. GitHub Actions ajaa testit ja `node release.cjs` -tarkistuksen jokaisesta pushista, joten allekirjoittamaton muutos näkyy punaisena.

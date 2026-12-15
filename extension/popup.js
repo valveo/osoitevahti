@@ -2,6 +2,7 @@ const api = globalThis.browser ?? chrome;
 const heading = document.querySelector("#status");
 const host = document.querySelector("#host");
 const list = document.querySelector("#services");
+const note = document.querySelector("#note");
 
 let revision = 0;
 
@@ -10,6 +11,7 @@ async function updateStatus() {
   list.replaceChildren();
   document.querySelector("h2").hidden = true;
   host.hidden = true;
+  note.hidden = true;
   heading.textContent = "Tarkistetaan eheyttä…";
   heading.dataset.status = "unknown";
   const services = await loadVerifiedServices().catch(() => null);
@@ -33,11 +35,25 @@ async function updateStatus() {
     list.append(item);
   }
   const result = checkAddress(tab?.pendingUrl ? undefined : tab?.url, services);
+  const name = result.service?.name;
   const labels = {
-    verified: result.service && `Varmennettu osoite · ${result.service.name}`,
-    warning: result.service && `Tarkista osoite · muistuttaa palvelua ${result.service.name}`,
+    verified: `Varmennettu asiointiosoite · ${name}`,
+    related: `Organisaation oma verkkotunnus · ${name}`,
     unknown: "Osoitetta ei ole varmennettu",
   };
+  const warnings = {
+    lookalike: `Varoitus: osoite muistuttaa palvelua ${name}, mutta ei kuulu sille`,
+    insecure: `Varoitus: salaamaton yhteys palveluun ${name}`,
+    port: `Varoitus: epätavallinen portti palvelun ${name} osoitteessa`,
+    credentials: "Varoitus: osoitteeseen on piilotettu käyttäjätunnus",
+  };
+  labels.warning = warnings[result.reason] ?? "Varoitus: tarkista osoite";
+  const notes = {
+    related: "Osoite kuuluu organisaation verkkotunnukseen, mutta sitä ei ole listattu asiointipalveluksi.",
+    warning: "Älä kirjaudu tai anna tietojasi. Avaa palvelu alla olevista linkeistä.",
+  };
+  note.textContent = notes[result.status] ?? "";
+  note.hidden = !notes[result.status];
   heading.textContent = labels[result.status];
   heading.dataset.status = result.status;
   host.textContent = result.host ?? "";
@@ -54,4 +70,5 @@ function showUnavailable() {
   heading.textContent = "Osoitetta ei voitu tarkistaa";
   heading.dataset.status = "unknown";
   host.hidden = true;
+  note.hidden = true;
 }

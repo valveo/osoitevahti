@@ -7,3 +7,5 @@ ul { padding-left: 20px; margin-bottom: 0; }
 li + li { margin-top: 6px; }
 a, [data-status="verified"] { color: #176343; }
 [data-status="warning"] { color: #a52822; }
+[data-status="related"] { color: #2f5d4a; }
+#note { font-size: 14px; }
