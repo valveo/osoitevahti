@@ -84,7 +84,10 @@
     "name": "Suomi.fi",
     "home": "https://www.suomi.fi/etusivu",
     "origins": [
-      "https://www.suomi.fi"
+      "https://www.suomi.fi",
+      "https://tunnistautuminen.suomi.fi",
+      "https://kortti.tunnistautuminen.suomi.fi",
+      "https://oidc-adapter.tunnistaminen.suomi.fi"
     ],
     "domains": [
       "suomi.fi"

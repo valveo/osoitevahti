@@ -30,6 +30,7 @@ Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmä
 - [POP Pankin etusivun](https://www.poppankki.fi/) verkkopankkilinkki johtaa osoitteeseen `verkkopankki.poppankki.fi`.
 - [OP:n turvallisen asioinnin ohje](https://www.op.fi/turvallinen-asiointi/huolehdi-tietoturvastasi)
 - [Suomi.fi:n etusivu](https://www.suomi.fi/etusivu)
+- [Suomi.fi-tunnistuksen evästeohje](https://www.suomi.fi/instructions-and-support/general-information/cookies/cookies-for-suomifi-eidentification) luettelee tunnistuspalvelun osoitteet `tunnistautuminen.suomi.fi`, `kortti.tunnistautuminen.suomi.fi` ja `oidc-adapter.tunnistaminen.suomi.fi`.
 - [Verohallinnon OmaVero-ohje](https://www.vero.fi/tietoaomaverosta)
 - [Kelan OmaKela-ohje](https://www.kela.fi/omakela)
 - [Nordean verkkopankin osoite](https://www.nordea.fi/henkiloasiakkaat/tuki/saavutettavuusseloste-nordea-private-netbank.html) ja [Nordean evästeluettelossa mainitut verkkotunnukset](https://www.nordea.fi/sv/privat/evasteet-cloudflare.html)
