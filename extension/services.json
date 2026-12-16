@@ -190,7 +190,8 @@
     "origins": [
       "https://www.omasp.fi",
       "https://www4.omasp.fi",
-      "https://verkkopankki.omasp.fi"
+      "https://verkkopankki.omasp.fi",
+      "https://tunnistus.omasp.fi"
     ],
     "domains": [
       "omasp.fi"
