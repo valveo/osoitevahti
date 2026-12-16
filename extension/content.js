@@ -44,7 +44,7 @@
         area = area.parentElement;
       }
     }
-    const parts = [area.innerText];
+    const parts = [area.textContent];
     for (const element of area.querySelectorAll("input, button, img, [aria-label], [title]")) {
       // Only the caption of a submit button is read; values typed into fields are never read.
       const caption = element instanceof HTMLInputElement && (element.type === "submit" || element.type === "button")
@@ -55,6 +55,26 @@
       if (src && !src.startsWith("data:")) parts.push(src.split(/[?#]/)[0].split("/").pop());
     }
     return { text: parts.filter(Boolean).join(" "), action: field.form?.getAttribute("action") ?? "" };
+  }
+
+  // Visible-ish text of the page without forcing a layout (innerText would),
+  // stopping once enough text has been read.
+  function pageText(limit) {
+    if (!document.body) return "";
+    const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SVG", "TEXTAREA"]);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: node => skip.has(node.parentNode?.nodeName?.toUpperCase())
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const parts = [];
+    let length = 0;
+    while (length < limit && walker.nextNode()) {
+      const text = walker.currentNode.nodeValue.trim();
+      if (!text) continue;
+      parts.push(text);
+      length += text.length + 1;
+    }
+    return parts.join(" ");
   }
 
   function collectPage() {
@@ -69,7 +89,7 @@
         element => element.textContent).join(" ") + " " + logos.join(" "), 2000),
       formText: clip(contexts.map(context => context.text).join(" "), 4000),
       formActions: contexts.map(context => context.action).filter(Boolean),
-      bodyText: clip(document.body?.innerText, 20000),
+      bodyText: clip(pageText(20000), 20000),
       hasPassword: fields.some(field => field.type === "password"),
     };
   }
@@ -191,10 +211,34 @@
   const targetOf = event => event.composedPath?.()[0] ?? event.target;
   const fresh = () => verdict && verdictUrl === location.href;
 
+  // A small note by the field tells why typing waits, shown only if the check
+  // takes longer than 150 ms so that it does not flash on every focus.
+  function showChecking(field) {
+    const rect = field.getBoundingClientRect();
+    const host = document.createElement("osoitevahti-checking");
+    const root = host.attachShadow({ mode: "closed" });
+    const note = document.createElement("div");
+    note.textContent = "Osoitevahti tarkistaa sivua…";
+    note.setAttribute("role", "status");
+    note.style.cssText = `position: fixed; z-index: 2147483647; left: ${Math.max(0, rect.left)}px;
+      top: ${Math.min(rect.bottom + 4, innerHeight - 28)}px; padding: 2px 8px; border-radius: 6px;
+      background: #18181b; color: #fff; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      pointer-events: none;`;
+    root.append(note);
+    (document.body ?? document.documentElement).append(host);
+    return () => host.remove();
+  }
+
   function check(field) {
     if (checking) return checking;
+    let hide = null;
+    const slow = setTimeout(() => {
+      hide = showChecking(field);
+    }, 150);
     const timeout = new Promise(resolve => setTimeout(resolve, 2000, null));
     checking = Promise.race([assess(true).catch(() => null), timeout]).then(result => {
+      clearTimeout(slow);
+      hide?.();
       checking = null;
       if (warns(result)) showWarning(result, field);
       return result;
@@ -251,10 +295,10 @@
   function schedule() {
     if (scheduled || fresh()) return;
     scheduled = true;
-    setTimeout(prefetch, 300);
+    setTimeout(prefetch, 50);
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, { once: true });
-  else schedule();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", prefetch, { once: true });
+  else prefetch();
   window.addEventListener("load", schedule, { once: true });
   const observe = () => new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
   if (document.documentElement) observe();

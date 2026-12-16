@@ -38,9 +38,15 @@
   const countStems = (text, stems) => stems.filter(stem => text.includes(" " + stem)).length;
 
   // Names a page would show when it pretends to be the service, e.g. "Nordea", "OP", "Suomi.fi".
+  const nameCache = new WeakMap();
   function namesOf(service) {
-    const names = [service.name, ...(service.brands ?? []), ...(service.pageNames ?? [])];
-    return [...new Set(names.map(name => normalize(name).trim()).filter(name => name.length >= 2))];
+    let cached = nameCache.get(service);
+    if (!cached) {
+      const names = [service.name, ...(service.brands ?? []), ...(service.pageNames ?? [])];
+      cached = [...new Set(names.map(name => normalize(name).trim()).filter(name => name.length >= 2))];
+      nameCache.set(service, cached);
+    }
+    return cached;
   }
 
   function mentions(text, service) {
