@@ -4,7 +4,8 @@
     "home": "https://www.poppankki.fi/",
     "origins": [
       "https://www.poppankki.fi",
-      "https://verkkopankki.poppankki.fi"
+      "https://verkkopankki.poppankki.fi",
+      "https://oidc.auth.poppankki.fi"
     ],
     "domains": [
       "poppankki.fi"
@@ -23,7 +24,9 @@
       "https://online.alandsbanken.fi"
     ],
     "domains": [
-      "alandsbanken.fi"
+      "alandsbanken.fi",
+      "alandsbanken.com",
+      "alandsbanken.ax"
     ],
     "brands": [
       "alandsbanken"
@@ -34,10 +37,12 @@
     "home": "https://www.aktia.fi/fi",
     "origins": [
       "https://www.aktia.fi",
-      "https://verkkopankki.aktia.fi"
+      "https://verkkopankki.aktia.fi",
+      "https://kirjaudu.aktia.fi"
     ],
     "domains": [
-      "aktia.fi"
+      "aktia.fi",
+      "aktia.com"
     ],
     "brands": [
       "aktia"
@@ -67,7 +72,8 @@
     "home": "https://www.op.fi/",
     "origins": [
       "https://op.fi",
-      "https://www.op.fi"
+      "https://www.op.fi",
+      "https://saml-idp.op.fi"
     ],
     "domains": [
       "op.fi"
@@ -138,10 +144,12 @@
     "origins": [
       "https://www.nordea.fi",
       "https://netbank.nordea.fi",
-      "https://corporate.nordea.fi"
+      "https://corporate.nordea.fi",
+      "https://identify.nordea.com"
     ],
     "domains": [
-      "nordea.fi"
+      "nordea.fi",
+      "nordea.com"
     ],
     "brands": [
       "nordea"

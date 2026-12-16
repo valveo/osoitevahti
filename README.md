@@ -23,6 +23,7 @@ Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmä
 
 - [Danske Bankin henkilöasiakkaiden sivu](https://danskebank.fi/sinulle) ohjaa [verkkopankin](https://ebank.danskebank.fi/fi/login) kautta osoitteeseen `shared-logon.danskebank.com`.
 - [Ålandsbankenin Internetkonttori](https://online.alandsbanken.fi/ebank/auth/initLogin.do?language=1)
+- Tunnistussivut `saml-idp.op.fi` ([OP:n tunnistusvälityspalvelun kuvaus](https://www.op.fi/documents/20556/29157067/Service-description-of-op-identity-service-broker/98e7ff3f-c2bc-4c99-94d0-8498d6cedbe3)) `kirjaudu.aktia.fi` ja `oidc.auth.poppankki.fi` lisättiin käyttäjän havaitsemina kirjautumispolun osoitteina. Konsernien omat verkkotunnukset [aktia.com](https://www.aktia.com/en/investors), [alandsbanken.com](https://www.alandsbanken.com/news) ja alandsbanken.ax ovat organisaation verkkotunnuksia.
 - [Aktian etusivu](https://www.aktia.fi/fi) ja [verkkopankki](https://verkkopankki.aktia.fi/)
 - [Säästöpankin tieto verkkopankin osoitteesta](https://www.saastopankki.fi/fi-fi/saastopankkiryhma/saastopankkikeskus/saastopankkiliitto/ajankohtaista/saastopankin-verkkopankin-osoite-muuttuu)
 - [OmaSp:n etusivun](https://www.omasp.fi/) verkkopankkilinkki ohjaa osoitteesta `www4.omasp.fi` osoitteeseen `verkkopankki.omasp.fi`.
@@ -34,6 +35,7 @@ Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmä
 - [Verohallinnon OmaVero-ohje](https://www.vero.fi/tietoaomaverosta)
 - [Kelan OmaKela-ohje](https://www.kela.fi/omakela)
 - [Nordean verkkopankin osoite](https://www.nordea.fi/henkiloasiakkaat/tuki/saavutettavuusseloste-nordea-private-netbank.html) ja [Nordean evästeluettelossa mainitut verkkotunnukset](https://www.nordea.fi/sv/privat/evasteet-cloudflare.html)
+- [Nordean tunnistuspalvelun saavutettavuusseloste](https://www.nordea.fi/henkiloasiakkaat/tuki/saavutettavuusseloste-tunnistuspalvelu.html) koskee osoitetta `identify.nordea.com`.
 - [Nordean verkkopankkiohje](https://www.nordea.fi/henkiloasiakkaat/palvelumme/verkko-mobiilipalvelut/verkkopankki.html)
 - [S-Pankin kirjautumisohje](https://www.s-pankki.fi/fi/asiakaspalvelu/ukk/miten-kirjaudun-verkkopankkiin/)
 - [Traficomin Oma asiointi -ohje](https://www.traficom.fi/fi/asioi-kanssamme/oma-asiointi-palvelu)
