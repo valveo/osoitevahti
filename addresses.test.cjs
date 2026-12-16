@@ -36,6 +36,9 @@ for (const [url, status] of [
   ["https://oidc.auth.poppankki.fi/", "verified"],
   ["https://tunnistus.saastopankki.fi/", "verified"],
   ["https://tunnistus.omasp.fi/", "verified"],
+  ["https://tunnistus.telia.fi/", "verified"],
+  ["https://auth-prod.megical.com/", "verified"],
+  ["https://www.telia.com/", "unknown"],
   ["https://www.aktia.com/en/investors", "related"],
   ["https://assets.alandsbanken.com/pdf/e-ID_guide.pdf", "related"],
   ["https://www.alandsbanken.ax/", "related"],
@@ -130,6 +133,12 @@ for (const [url, reason] of [
     assert.equal(checkAddress(url, services).reason, reason);
   });
 }
+
+test("Identification brokers are not lookalike targets", () => {
+  for (const service of services.filter(item => item.showInList === false)) {
+    assert.ok(!service.brands?.length && !service.tokens?.length, service.name);
+  }
+});
 
 test("Every service owns the hosts of its origins", () => {
   for (const service of services) {

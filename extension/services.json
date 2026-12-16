@@ -227,5 +227,27 @@
     "brands": [
       "poliisi"
     ]
+  },
+  {
+    "name": "Telia-tunnistus",
+    "home": "https://tunnistus.telia.fi/",
+    "showInList": false,
+    "origins": [
+      "https://tunnistus.telia.fi"
+    ],
+    "domains": [
+      "telia.fi"
+    ]
+  },
+  {
+    "name": "Megical-tunnistus",
+    "home": "https://auth-prod.megical.com/",
+    "showInList": false,
+    "origins": [
+      "https://auth-prod.megical.com"
+    ],
+    "domains": [
+      "megical.com"
+    ]
   }
 ]

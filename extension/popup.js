@@ -28,7 +28,7 @@ async function updateStatus() {
     : await api.tabs.sendMessage(tab.id, { type: "verdict" }).catch(() => null);
   if (current !== revision) return;
   document.querySelector("h2").hidden = false;
-  for (const service of services) {
+  for (const service of services.filter(item => item.showInList !== false)) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.textContent = service.name;
