@@ -1,6 +1,6 @@
 # Osoitevahti
 
-Firefoxin ja Chromium-selainten Manifest V3 -selainlaajennus. Osoitteet tarkistetaan laitteella ilman ulkoisia palveluja.
+Firefoxin ja Chromium-selainten Manifest V3 -selainlaajennus, joka tunnistaa suomalaisten pankkien ja viranomaisten aidot asiointiosoitteet ja varoittaa, ennen kuin käyttäjä syöttää tunnuksia huijaussivulle. Kaikki tarkistetaan laitteella ilman ulkoisia palveluja.
 
 ## Asennus kehityskäyttöön
 
@@ -38,13 +38,39 @@ Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmä
 - [Traficomin Oma asiointi -ohje](https://www.traficom.fi/fi/asioi-kanssamme/oma-asiointi-palvelu)
 - [Poliisin neuvontapalvelu](https://poliisi.fi/neuvontapalvelu)
 
+## Tunnusvaroitus
+
+Laajennuksen sisältöskripti (`content.js`) toimii jokaisella http- ja https-sivulla. Kun käyttäjä siirtyy tunnus-, salasana-, tunnusluku- tai korttikenttään sivulla, joka ei kuulu listatulle organisaatiolle, skripti poimii sivulta otsikon, otsikkotasot, lomakkeen ympäristön tekstit ja enintään 20 000 merkkiä leipätekstiä ja antaa ne laajennuksen taustaprosessille. Taustaprosessi pisteyttää sivun (`phishing.js`) ja vastaa, näytetäänkö varoitus. Tietoja ei lähetetä laajennuksen ulkopuolelle eikä tallenneta.
+
+Pisteytyksen osat:
+
+| Havainto | Pisteet |
+| --- | --- |
+| Osoite muistuttaa listattua palvelua | 50 |
+| Palvelun nimi lomakkeessa / sivun otsikossa (yhteensä enintään 35) | 25 / 20 |
+| Palvelun nimi vain leipätekstissä | 5 |
+| Pankki- tai tunnistustavan valinta (vähintään neljä palvelua) | 20 |
+| Tunnistautumissanasto (tunnusluku, pankkitunnukset, tunnistaudu …), enintään kolme | 10 kpl |
+| Kiirehtivä houkutin (tili lukittu, veronpalautus, vahvista tietosi …) | 10 |
+| Ilmainen julkaisu- tai tunnelipalvelu (pages.dev, netlify.app …) tai IP-osoite | 20 |
+| Salasana salaamattomalla yhteydellä | 10 |
+| Lomake lähettää tiedot toiselle sivustolle | 10 |
+
+Varoitus näytetään, kun pisteitä on vähintään 50 ja sivu viittaa johonkin listattuun palveluun. Pelkkä tavallinen kirjautumissivu ei siis koskaan varoita. Listattujen organisaatioiden omilla verkkotunnuksilla varoitusta ei näytetä. Varoituksesta voi siirtyä aidolle palvelulle tai jatkaa omalla vastuulla, jolloin samalla sivulla ei varoiteta uudelleen. Jos salasanan hallinta täyttää lomakkeen ilman kenttään siirtymistä, epäilyttäväksi todetun lomakkeen lähetys pysäytetään varoitukseen. Tilamerkki muuttuu punaiseksi, kun sivu on todettu epäilyttäväksi.
+
+Laajennus tarvitsee tätä varten oikeuden lukea sivuja kaikilla sivustoilla. Selain kertoo siitä asennettaessa.
+
+## Estolista
+
+`extension/blocklist.json` on allekirjoitettu paikallinen estolista. Listattu verkkotunnus estää myös aliverkkotunnuksensa. Estolistan sivulla varoitus näytetään heti sivun avautuessa, ja tilamerkki on punainen. `blocklist.js` hyväksyy sekä JSON-listan että rivikohtaisen tekstisyötteen (verkkotunnus tai URL rivillä, `#`-kommentit), joten esimerkiksi Kyberturvallisuuskeskuksen syöte voidaan myöhemmin kytkeä sellaisenaan. Ulkoisen syötteen lataaminen vaatii erillisen päätöksen syötteen allekirjoituksesta ja verkko-oikeudesta, eikä sitä ole vielä toteutettu.
+
 Osoitelista on tiedostossa `extension/services.json`. Julkaisua ennen on tarkistettava selaimissa tilamerkin päivittyminen uudelleenohjauksissa ja selaimen TLS-virhesivuilla sekä käytävä läpi tuettujen palveluiden kirjautumispolut.
 
 ## Eheyden tarkistus
 
 Käytä Node.js 24:ää tai uudempaa. Aja luotettavassa projektikopiossa `node release.cjs` ennen asennusta. Se vertaa extension-kansion tiedostoja allekirjoitettuun luetteloon ja tarkistaa Ed25519-allekirjoituksen avaimella `release.pub`. Myös uusi ylimääräinen tiedosto keskeyttää tarkistuksen. Säilytä julkinen avain ja tarkistin erikseen luotettavassa paikassa. Tarkista lataamasi ZIP-paketin SHA-256 luotettavasta lähteestä ennen sen sisältämien komentojen ajamista.
 
-Laajennus tarkistaa luettelon allekirjoituksen ja lueteltujen tiedostojen SHA-256-tiivisteet osoitteen tarkistamisen ja ponnahdusikkunan avaamisen yhteydessä. Virheestä kertoo ERR-merkki tai ponnahdusikkunan virheilmoitus. Myös selaimen puuttuva Ed25519-tuki estää varmennuksen, joten manifest vaatii Chrome 137:n tai Firefox 129:n. Lataa laajennus uudelleen, kun olet palauttanut ehjän kopion.
+Laajennus tarkistaa luettelon allekirjoituksen ja lueteltujen tiedostojen SHA-256-tiivisteet taustaprosessin käynnistyessä ja ponnahdusikkunan avaamisen yhteydessä. Onnistunut tarkistus pidetään muistissa taustaprosessin elinajan, epäonnistunut yritetään uudelleen seuraavalla kerralla. Virheestä kertoo ERR-merkki tai ponnahdusikkunan virheilmoitus. Myös selaimen puuttuva Ed25519-tuki estää varmennuksen, joten manifest vaatii Chrome 137:n tai Firefox 129:n. Lataa laajennus uudelleen, kun olet palauttanut ehjän kopion.
 
 Pakkaamattoman laajennuksen oma tarkistus voidaan poistaa muuttamalla suoritettavaa koodia. Tarkistus ei myöskään estä aiemman allekirjoitetun version palauttamista. Selaimen valvoma jakelu tarvitsee erikseen allekirjoitetun selainpaketin.
 
@@ -62,4 +88,8 @@ Allekirjoitus kattaa kaikki extension-kansion tiedostot paitsi allekirjoitusluet
 
 ## Testit
 
-Aja `node --test` projektin juuresta. Testit kattavat osoitevertailun, tunnetut kalasteluosoitemallit, tavallisten sivustojen väärät hälytykset ja eheystarkistuksen ilman selainta. GitHub Actions ajaa testit ja `node release.cjs` -tarkistuksen jokaisesta pushista, joten allekirjoittamaton muutos näkyy punaisena.
+Aja `node --test` projektin juuresta. Testit kattavat osoitevertailun, tunnetut kalasteluosoitemallit, sivujen pisteytyksen tyypillisillä huijaussivuilla ja väärien hälytysten kannalta hankalilla sivuilla (uutisartikkeli, verkkokaupan kassa, tavallinen kirjautuminen), estolistan ja eheystarkistuksen ilman selainta. GitHub Actions ajaa testit ja `node release.cjs` -tarkistuksen jokaisesta pushista, joten allekirjoittamaton muutos näkyy punaisena.
+
+## Lisenssi
+
+[EUPL-1.2](LICENSE)

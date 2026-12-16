@@ -9,20 +9,23 @@ globalThis.verifyPackage = async function verifyPackage(read) {
     throw new Error("Invalid signature");
   }
 
-  let services;
+  const data = {};
   await Promise.all(Object.entries(files).map(async ([name, expected]) => {
     const bytes = await read(name);
     const digest = await crypto.subtle.digest("SHA-256", bytes);
     if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== expected) {
       throw new Error("Modified file: " + name);
     }
-    if (name === "services.json") services = JSON.parse(decoder.decode(bytes));
+    if (name === "services.json") data.services = JSON.parse(decoder.decode(bytes));
+    if (name === "blocklist.json") data.blocklist = JSON.parse(decoder.decode(bytes));
   }));
-  if (!Array.isArray(services)) throw new Error("Missing services");
-  return services;
+  if (!Array.isArray(data.services)) throw new Error("Missing services");
+  if (!Array.isArray(data.blocklist?.domains)) throw new Error("Missing blocklist");
+  return data;
 };
 
-globalThis.loadVerifiedServices = function loadVerifiedServices() {
+// Verifies the signed package and returns { services, blocklist }.
+globalThis.loadVerifiedData = function loadVerifiedData() {
   const runtime = (globalThis.browser ?? chrome).runtime;
   return verifyPackage(async name => {
     const response = await fetch(runtime.getURL(name), { cache: "no-store" });
