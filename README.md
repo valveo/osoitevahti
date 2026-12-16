@@ -11,7 +11,7 @@ Firefoxin ja Chromium-selainten Manifest V3 -selainlaajennus, joka tunnistaa suo
 ## Mitä merkki kertoo
 
 - **Vihreä ✓** – nykyinen HTTPS-alkuperä on ylläpidetyllä asiointiosoitteiden listalla.
-- **Harmaanvihreä ✓** – osoite kuuluu listatun organisaation omaan verkkotunnukseen (esim. `asiointi.kela.fi`), mutta sitä ei ole erikseen listattu asiointipalveluksi.
+- **Keltainen ✓** – osoite kuuluu listatun organisaation verkkotunnukseen (esim. `asiointi.kela.fi`), mutta se ei ole varmennettu asiointiosoite. Sivulle tehdään täysi sisältötarkistus, ja organisaation oma nimi otetaan siinä huomioon.
 - **Punainen !** – osoite muistuttaa listattua palvelua mutta ei kuulu sille, tai organisaation osoitteessa on salaamaton yhteys, poikkeava portti tai piilotettu käyttäjätunnus.
 - **Ei merkkiä** – osoitetta ei voitu varmentaa.
 
@@ -59,7 +59,15 @@ Pisteytyksen osat:
 | Salasana salaamattomalla yhteydellä | 10 |
 | Lomake lähettää tiedot toiselle sivustolle | 10 |
 
-Varoitus näytetään, kun pisteitä on vähintään 50 ja sivu viittaa johonkin listattuun palveluun. Pelkkä tavallinen kirjautumissivu ei siis koskaan varoita. Sivun tarkistus ohitetaan vain varmennetuissa asiointiosoitteissa (`origins`). Organisaation muilla aliverkkotunnuksilla sivu tarkistetaan, mutta organisaation oman nimen esiintymistä ei lasketa, joten esimerkiksi toisen pankin jäljitelmä käyttäjäsisältöpalvelussa varoittaa edelleen. Tunnistusvälittäjien `domains` on rajattu täsmällisiin osoitteisiin (`tunnistus.telia.fi`, `auth-prod.megical.com`). Varoituksesta voi siirtyä aidolle palvelulle tai jatkaa omalla vastuulla, jolloin samalla sivulla ei varoiteta uudelleen. Sivu arvioidaan etukäteen heti, kun sille ilmestyy tunnuskenttä, joten varoitus tulee yleensä jo kenttään siirryttäessä. Jos arvio on vielä kesken, kirjoittaminen, liittäminen ja raahaaminen tunnuskenttään odottavat sen valmistumista (enintään kaksi sekuntia; jos arvio kestää yli 150 ms, kentän alle tulee teksti ”Osoitevahti tarkistaa sivua…”), joten varoitus tulee aina ennen ensimmäistä merkkiä. Sisältöskripti ei lue kenttiin kirjoitettuja arvoja, ainoastaan lähetyspainikkeiden tekstit. Jos salasanan hallinta täyttää lomakkeen ilman kenttään siirtymistä, epäilyttäväksi todetun lomakkeen lähetys pysäytetään varoitukseen. Tilamerkki muuttuu punaiseksi, kun sivu on todettu epäilyttäväksi.
+Varoitus näytetään, kun pisteitä on vähintään 50 ja sivu viittaa johonkin listattuun palveluun. Pelkkä tavallinen kirjautumissivu ei siis koskaan varoita. Luottamustasot:
+
+| Taso | Merkki | Sisältötarkistus |
+| --- | --- | --- |
+| Varmennettu asiointiosoite (`origins`) | vihreä ✓ | ohitetaan |
+| Organisaation muu osoite (`domains`) | keltainen ✓ | täysi tarkistus, myös organisaation oma nimi lasketaan; ei jäljitelmäpisteitä osoitteesta |
+| Tuntematon osoite | ei merkkiä | jäljitelmä- ja sisältötarkistus |
+
+Organisaation muulla osoitteella oman tunnuslomakkeen sisältävä sivu voi siis saada varoituksen. Se on tietoinen valinta, koska kaapattu aliverkkotunnus olisi muuten huijarille paras paikka. Aidot kirjautumissivut lisätään `origins`-listaan. Tunnistusvälittäjien `domains` on rajattu täsmällisiin osoitteisiin (`tunnistus.telia.fi`, `auth-prod.megical.com`). Varoituksesta voi siirtyä aidolle palvelulle tai jatkaa omalla vastuulla, jolloin samalla sivulla ei varoiteta uudelleen. Sivu arvioidaan etukäteen heti, kun sille ilmestyy tunnuskenttä, joten varoitus tulee yleensä jo kenttään siirryttäessä. Jos arvio on vielä kesken, kirjoittaminen, liittäminen ja raahaaminen tunnuskenttään odottavat sen valmistumista (enintään kaksi sekuntia; jos arvio kestää yli 150 ms, kentän alle tulee teksti ”Osoitevahti tarkistaa sivua…”), joten varoitus tulee aina ennen ensimmäistä merkkiä. Sisältöskripti ei lue kenttiin kirjoitettuja arvoja, ainoastaan lähetyspainikkeiden tekstit. Jos salasanan hallinta täyttää lomakkeen ilman kenttään siirtymistä, epäilyttäväksi todetun lomakkeen lähetys pysäytetään varoitukseen. Tilamerkki muuttuu punaiseksi, kun sivu on todettu epäilyttäväksi.
 
 Laajennus tarvitsee tätä varten oikeuden lukea sivuja kaikilla sivustoilla. Selain kertoo siitä asennettaessa.
 

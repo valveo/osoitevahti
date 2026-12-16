@@ -6,15 +6,16 @@ const api = globalThis.browser ?? chrome;
 const badges = {
   broken: { text: "ERR", color: "#a52822" },
   verified: { text: "✓", color: "#176343" },
-  related: { text: "✓", color: "#4b6b5d" },
+  related: { text: "✓", color: "#f2c230", textColor: "#1f1f1f" },
   warning: { text: "!", color: "#a52822" },
   unknown: { text: "", color: "#52525b" },
 };
 
 function setBadge(tabId, status) {
-  const { text, color } = badges[status];
+  const { text, color, textColor = "#ffffff" } = badges[status];
   api.action.setBadgeText({ tabId, text }).catch(() => {});
   api.action.setBadgeBackgroundColor({ tabId, color }).catch(() => {});
+  api.action.setBadgeTextColor?.({ tabId, color: textColor })?.catch(() => {});
 }
 
 // The signed package is verified once per background lifetime instead of on

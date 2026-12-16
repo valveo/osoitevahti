@@ -45,13 +45,17 @@ for (const [name, page, level] of [
   ["Blocked domain written as a URL", { url: "https://tunnettu-huijaus.test/" }, "blocked"],
   // Pages that must stay quiet
   ["Real Nordea netbank", { ...nordeaKit, url: "https://netbank.nordea.fi/login/" }, "trusted"],
-  ["Kela login on Kela's own subdomain", {
+  // Other hosts of an organisation get the full check, its own name included.
+  ["Kela login form on an unlisted Kela host", {
     url: "https://asiointi.kela.fi/", title: "OmaKela", formText: "Kela Tunnistaudu Henkilötunnus Kirjaudu",
-    bodyText: "Kela asiointi. Tunnistaudu pankkitunnuksilla tai mobiilivarmenteella.", hasPassword: false }, "unknown"],
-  ["Nordea's own login form on nordea.com posting to Nordea", {
-    ...nordeaKit, url: "https://kampanja.nordea.com/", formActions: ["https://identify.nordea.com/login"] }, "unknown"],
-  ["Nordea's own page on nordea.com posting to itself", {
-    ...nordeaKit, url: "https://kampanja.nordea.com/", formActions: ["/login"] }, "unknown"],
+    bodyText: "Kela asiointi.", hasPassword: false }, "suspicious"],
+  ["Nordea group page on nordea.com without a login form", {
+    url: "https://www.nordea.com/en/about-us", title: "About Nordea", headings: "Nordea in brief",
+    bodyText: "Nordea is a leading Nordic bank.", hasPassword: false }, "unknown"],
+  ["Nordea kit on nordea.com posting to Nordea", {
+    ...nordeaKit, url: "https://kampanja.nordea.com/", formActions: ["https://identify.nordea.com/login"] }, "suspicious"],
+  ["Nordea kit on a taken-over nordea.com subdomain posting to itself", {
+    ...nordeaKit, url: "https://test.nordea.com/", formActions: ["/login"] }, "suspicious"],
   ["Nordea kit on a taken-over nordea.com subdomain", { ...nordeaKit, url: "https://test.nordea.com/" }, "suspicious"],
   ["Nordea kit on nordea.com over http", { ...nordeaKit, url: "http://test.nordea.com/", formActions: [] }, "suspicious"],
   ["Ålandsbanken kit on alandsbanken.ax posting away", {

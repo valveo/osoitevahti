@@ -53,7 +53,7 @@ async function updateStatus() {
   const name = result.service?.name;
   const labels = {
     verified: `Varmennettu asiointiosoite · ${name}`,
-    related: `Organisaation oma verkkotunnus · ${name}`,
+    related: `Organisaation muu osoite · ${name}`,
     unknown: "Osoitetta ei ole varmennettu",
   };
   const warnings = {
@@ -66,7 +66,7 @@ async function updateStatus() {
   };
   labels.warning = warnings[result.reason] ?? "Varoitus: tarkista osoite";
   const notes = {
-    related: "Osoite kuuluu organisaation verkkotunnukseen, mutta sitä ei ole listattu asiointipalveluksi.",
+    related: "Osoite kuuluu organisaation verkkotunnukseen, mutta se ei ole varmennettu asiointiosoite. Syötä tunnuksia vain osoitteissa, joissa merkki on vihreä.",
     warning: "Älä kirjaudu tai anna tietojasi. Avaa palvelu alla olevista linkeistä.",
   };
   const reasonNotes = {
