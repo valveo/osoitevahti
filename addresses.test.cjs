@@ -31,7 +31,22 @@ for (const [url, status] of [
   ["https://shared-logon.danskebank.com.example.org/", "warning"],
   ["http://shared-logon.danskebank.com/", "warning"],
   ["https://www.op.fi/", "verified"],
+  ["https://saml-idp.op.fi/", "verified"],
+  ["https://kirjaudu.aktia.fi/", "verified"],
+  ["https://oidc.auth.poppankki.fi/", "verified"],
+  ["https://tunnistus.saastopankki.fi/", "verified"],
+  ["https://tunnistus.omasp.fi/", "verified"],
+  ["https://tunnistus.telia.fi/", "verified"],
+  ["https://auth-prod.megical.com/", "verified"],
+  ["https://www.telia.com/", "unknown"],
+  ["https://www.telia.fi/", "unknown"],
+  ["https://other.megical.com/", "unknown"],
+  ["https://www.alandsbanken.ax/", "related"],
   ["https://www.SUOMI.fi:443/etusivu", "verified"],
+  ["https://tunnistautuminen.suomi.fi/idp/profile/SAML2/Redirect/SSO", "verified"],
+  ["https://kortti.tunnistautuminen.suomi.fi/", "verified"],
+  ["https://oidc-adapter.tunnistaminen.suomi.fi/oidcidp", "verified"],
+  ["https://tunnistautuminen.suomi.fi.example.com/idp", "warning"],
   ["https://www.op.fi.huijaus.example/", "warning"],
   ["https://www.op.fi@huijaus.example/", "warning"],
   ["https://user@www.op.fi/", "warning"],
@@ -42,6 +57,9 @@ for (const [url, status] of [
   [undefined, "unknown"],
   ["https://www.nordea.fi/", "verified"],
   ["https://netbank.nordea.fi/login/", "verified"],
+  ["https://identify.nordea.com/", "verified"],
+  ["https://www.nordea.com/fi", "related"],
+  ["https://identify.nordea.com.example.net/", "warning"],
   ["https://corporate.nordea.fi/login/", "verified"],
   ["https://netbank.nordea.fi.example.com/login/", "warning"],
   ["http://corporate.nordea.fi/login/", "warning"],
@@ -93,6 +111,8 @@ for (const [url, status] of [
   ["https://po1iisi.fi/", "warning"],
   ["https://traficon.fi/", "warning"],
   ["https://alandsbanken.com/", "warning"],
+  ["https://alandsbanken-fi.com/", "warning"],
+  ["https://aktia-pankki.com/", "warning"],
   ["https://aktia-login.com/", "warning"],
   ["https://omasp-tunnistus.com/", "warning"],
   ["https://pop-pankki.com/", "warning"],
@@ -114,6 +134,12 @@ for (const [url, reason] of [
     assert.equal(checkAddress(url, services).reason, reason);
   });
 }
+
+test("Identification brokers are not lookalike targets", () => {
+  for (const service of services.filter(item => item.showInList === false)) {
+    assert.ok(!service.brands?.length && !service.tokens?.length, service.name);
+  }
+});
 
 test("Every service owns the hosts of its origins", () => {
   for (const service of services) {

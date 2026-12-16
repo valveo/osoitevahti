@@ -11,18 +11,19 @@ Firefoxin ja Chromium-selainten Manifest V3 -selainlaajennus, joka tunnistaa suo
 ## Mitä merkki kertoo
 
 - **Vihreä ✓** – nykyinen HTTPS-alkuperä on ylläpidetyllä asiointiosoitteiden listalla.
-- **Harmaanvihreä ✓** – osoite kuuluu listatun organisaation omaan verkkotunnukseen (esim. `asiointi.kela.fi`), mutta sitä ei ole erikseen listattu asiointipalveluksi.
+- **Keltainen ✓** – osoite kuuluu listatun organisaation verkkotunnukseen (esim. `asiointi.kela.fi`), mutta se ei ole varmennettu asiointiosoite. Sivulle tehdään täysi sisältötarkistus, ja organisaation oma nimi otetaan siinä huomioon.
 - **Punainen !** – osoite muistuttaa listattua palvelua mutta ei kuulu sille, tai organisaation osoitteessa on salaamaton yhteys, poikkeava portti tai piilotettu käyttäjätunnus.
 - **Ei merkkiä** – osoitetta ei voitu varmentaa.
 
 Jäljitelmien tunnistus vertaa osoitetta organisaatioiden verkkotunnuksiin ja brändinimiin. Se tunnistaa mm. kansainvälistetyt (punycode) homoglyfiosoitteet, numeroilla korvatut kirjaimet (`0p.fi`), yhden merkin kirjoitusvirheet (`nordae.fi`), verkkotunnuksen toisen domainin sisällä (`op.fi.example.com`, `nordea-fi.com`) sekä lyhyet nimet yhdessä kirjautumiseen viittaavan sanan kanssa (`op-verkkopankki.com`). Tunnistus on vihje eikä takuu: tuntematon osoite ilman merkkiä ei ole turvallinen. Vihreä merkki ei arvioi sivun sisältöä, kirjautumispyynnön aitoutta tai TLS-varoituksen ohittamista.
 
-`services.json`-tiedoston kentät: `origins` on varmennetut asiointiosoitteet, `domains` organisaation omat verkkotunnukset, `brands` vähintään viiden merkin tunnusomaiset nimet, joita etsitään osoitteesta, ja `tokens` lyhyet nimet, jotka varoittavat vain kirjautumiseen viittaavan sanan kanssa.
+`services.json`-tiedoston kentät: `origins` on varmennetut asiointiosoitteet, `domains` organisaation omat verkkotunnukset, `brands` vähintään viiden merkin tunnusomaiset nimet, joita etsitään osoitteesta, ja `tokens` lyhyet nimet, jotka varoittavat vain kirjautumiseen viittaavan sanan kanssa. `showInList: false` merkitsee tunnistusvälittäjän (esim. Telia, Megical), jonka osoite varmennetaan mutta jota ei näytetä ponnahdusikkunan linkkilistassa. Niille ei anneta `brands`- tai `tokens`-kenttiä, koska niiden nimiä käytetään laajasti muuallakin (esim. `telia.com`).
 
 Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmäisen listan lähteet
 
 - [Danske Bankin henkilöasiakkaiden sivu](https://danskebank.fi/sinulle) ohjaa [verkkopankin](https://ebank.danskebank.fi/fi/login) kautta osoitteeseen `shared-logon.danskebank.com`.
 - [Ålandsbankenin Internetkonttori](https://online.alandsbanken.fi/ebank/auth/initLogin.do?language=1)
+- Tunnistussivut `saml-idp.op.fi` ([OP:n tunnistusvälityspalvelun kuvaus](https://www.op.fi/documents/20556/29157067/Service-description-of-op-identity-service-broker/98e7ff3f-c2bc-4c99-94d0-8498d6cedbe3)) `kirjaudu.aktia.fi`, `oidc.auth.poppankki.fi`, `tunnistus.saastopankki.fi`, `tunnistus.omasp.fi`, `tunnistus.telia.fi` ja `auth-prod.megical.com` lisättiin käyttäjän havaitsemina kirjautumispolun osoitteina. `alandsbanken.ax` on Ålandsbankenin verkkotunnus.
 - [Aktian etusivu](https://www.aktia.fi/fi) ja [verkkopankki](https://verkkopankki.aktia.fi/)
 - [Säästöpankin tieto verkkopankin osoitteesta](https://www.saastopankki.fi/fi-fi/saastopankkiryhma/saastopankkikeskus/saastopankkiliitto/ajankohtaista/saastopankin-verkkopankin-osoite-muuttuu)
 - [OmaSp:n etusivun](https://www.omasp.fi/) verkkopankkilinkki ohjaa osoitteesta `www4.omasp.fi` osoitteeseen `verkkopankki.omasp.fi`.
@@ -30,9 +31,11 @@ Nopeat asiointilinkit johtavat organisaatioiden omille aloitussivuille. Ensimmä
 - [POP Pankin etusivun](https://www.poppankki.fi/) verkkopankkilinkki johtaa osoitteeseen `verkkopankki.poppankki.fi`.
 - [OP:n turvallisen asioinnin ohje](https://www.op.fi/turvallinen-asiointi/huolehdi-tietoturvastasi)
 - [Suomi.fi:n etusivu](https://www.suomi.fi/etusivu)
+- [Suomi.fi-tunnistuksen evästeohje](https://www.suomi.fi/instructions-and-support/general-information/cookies/cookies-for-suomifi-eidentification) luettelee tunnistuspalvelun osoitteet `tunnistautuminen.suomi.fi`, `kortti.tunnistautuminen.suomi.fi` ja `oidc-adapter.tunnistaminen.suomi.fi`.
 - [Verohallinnon OmaVero-ohje](https://www.vero.fi/tietoaomaverosta)
 - [Kelan OmaKela-ohje](https://www.kela.fi/omakela)
 - [Nordean verkkopankin osoite](https://www.nordea.fi/henkiloasiakkaat/tuki/saavutettavuusseloste-nordea-private-netbank.html) ja [Nordean evästeluettelossa mainitut verkkotunnukset](https://www.nordea.fi/sv/privat/evasteet-cloudflare.html)
+- [Nordean tunnistuspalvelun saavutettavuusseloste](https://www.nordea.fi/henkiloasiakkaat/tuki/saavutettavuusseloste-tunnistuspalvelu.html) koskee osoitetta `identify.nordea.com`.
 - [Nordean verkkopankkiohje](https://www.nordea.fi/henkiloasiakkaat/palvelumme/verkko-mobiilipalvelut/verkkopankki.html)
 - [S-Pankin kirjautumisohje](https://www.s-pankki.fi/fi/asiakaspalvelu/ukk/miten-kirjaudun-verkkopankkiin/)
 - [Traficomin Oma asiointi -ohje](https://www.traficom.fi/fi/asioi-kanssamme/oma-asiointi-palvelu)
@@ -56,7 +59,15 @@ Pisteytyksen osat:
 | Salasana salaamattomalla yhteydellä | 10 |
 | Lomake lähettää tiedot toiselle sivustolle | 10 |
 
-Varoitus näytetään, kun pisteitä on vähintään 50 ja sivu viittaa johonkin listattuun palveluun. Pelkkä tavallinen kirjautumissivu ei siis koskaan varoita. Listattujen organisaatioiden omilla verkkotunnuksilla varoitusta ei näytetä. Varoituksesta voi siirtyä aidolle palvelulle tai jatkaa omalla vastuulla, jolloin samalla sivulla ei varoiteta uudelleen. Sivu arvioidaan etukäteen heti, kun sille ilmestyy tunnuskenttä, joten varoitus tulee yleensä jo kenttään siirryttäessä. Jos arvio on vielä kesken, kirjoittaminen, liittäminen ja raahaaminen tunnuskenttään odottavat sen valmistumista (enintään kaksi sekuntia; jos arvio kestää yli 150 ms, kentän alle tulee teksti ”Osoitevahti tarkistaa sivua…”), joten varoitus tulee aina ennen ensimmäistä merkkiä. Sisältöskripti ei lue kenttiin kirjoitettuja arvoja, ainoastaan lähetyspainikkeiden tekstit. Jos salasanan hallinta täyttää lomakkeen ilman kenttään siirtymistä, epäilyttäväksi todetun lomakkeen lähetys pysäytetään varoitukseen. Tilamerkki muuttuu punaiseksi, kun sivu on todettu epäilyttäväksi.
+Varoitus näytetään, kun pisteitä on vähintään 50 ja sivu viittaa johonkin listattuun palveluun. Pelkkä tavallinen kirjautumissivu ei siis koskaan varoita. Luottamustasot:
+
+| Taso | Merkki | Sisältötarkistus |
+| --- | --- | --- |
+| Varmennettu asiointiosoite (`origins`) | vihreä ✓ | ohitetaan |
+| Organisaation muu osoite (`domains`) | keltainen ✓ | täysi tarkistus, myös organisaation oma nimi lasketaan; ei jäljitelmäpisteitä osoitteesta |
+| Tuntematon osoite | ei merkkiä | jäljitelmä- ja sisältötarkistus |
+
+Organisaation muulla osoitteella oman tunnuslomakkeen sisältävä sivu voi siis saada varoituksen. Se on tietoinen valinta, koska kaapattu aliverkkotunnus olisi muuten huijarille paras paikka. Aidot kirjautumissivut lisätään `origins`-listaan. Tunnistusvälittäjien `domains` on rajattu täsmällisiin osoitteisiin (`tunnistus.telia.fi`, `auth-prod.megical.com`). Varoituksesta voi siirtyä aidolle palvelulle tai jatkaa omalla vastuulla, jolloin samalla sivulla ei varoiteta uudelleen. Sivu arvioidaan etukäteen heti, kun sille ilmestyy tunnuskenttä, joten varoitus tulee yleensä jo kenttään siirryttäessä. Jos arvio on vielä kesken, kirjoittaminen, liittäminen ja raahaaminen tunnuskenttään odottavat sen valmistumista (enintään kaksi sekuntia; jos arvio kestää yli 150 ms, kentän alle tulee teksti ”Osoitevahti tarkistaa sivua…”), joten varoitus tulee aina ennen ensimmäistä merkkiä. Sisältöskripti ei lue kenttiin kirjoitettuja arvoja, ainoastaan lähetyspainikkeiden tekstit. Jos salasanan hallinta täyttää lomakkeen ilman kenttään siirtymistä, epäilyttäväksi todetun lomakkeen lähetys pysäytetään varoitukseen. Tilamerkki muuttuu punaiseksi, kun sivu on todettu epäilyttäväksi.
 
 Laajennus tarvitsee tätä varten oikeuden lukea sivuja kaikilla sivustoilla. Selain kertoo siitä asennettaessa.
 

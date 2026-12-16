@@ -4,7 +4,8 @@
     "home": "https://www.poppankki.fi/",
     "origins": [
       "https://www.poppankki.fi",
-      "https://verkkopankki.poppankki.fi"
+      "https://verkkopankki.poppankki.fi",
+      "https://oidc.auth.poppankki.fi"
     ],
     "domains": [
       "poppankki.fi"
@@ -23,7 +24,8 @@
       "https://online.alandsbanken.fi"
     ],
     "domains": [
-      "alandsbanken.fi"
+      "alandsbanken.fi",
+      "alandsbanken.ax"
     ],
     "brands": [
       "alandsbanken"
@@ -34,7 +36,8 @@
     "home": "https://www.aktia.fi/fi",
     "origins": [
       "https://www.aktia.fi",
-      "https://verkkopankki.aktia.fi"
+      "https://verkkopankki.aktia.fi",
+      "https://kirjaudu.aktia.fi"
     ],
     "domains": [
       "aktia.fi"
@@ -67,7 +70,8 @@
     "home": "https://www.op.fi/",
     "origins": [
       "https://op.fi",
-      "https://www.op.fi"
+      "https://www.op.fi",
+      "https://saml-idp.op.fi"
     ],
     "domains": [
       "op.fi"
@@ -84,7 +88,10 @@
     "name": "Suomi.fi",
     "home": "https://www.suomi.fi/etusivu",
     "origins": [
-      "https://www.suomi.fi"
+      "https://www.suomi.fi",
+      "https://tunnistautuminen.suomi.fi",
+      "https://kortti.tunnistautuminen.suomi.fi",
+      "https://oidc-adapter.tunnistaminen.suomi.fi"
     ],
     "domains": [
       "suomi.fi"
@@ -135,10 +142,12 @@
     "origins": [
       "https://www.nordea.fi",
       "https://netbank.nordea.fi",
-      "https://corporate.nordea.fi"
+      "https://corporate.nordea.fi",
+      "https://identify.nordea.com"
     ],
     "domains": [
-      "nordea.fi"
+      "nordea.fi",
+      "nordea.com"
     ],
     "brands": [
       "nordea"
@@ -163,7 +172,8 @@
     "home": "https://www.saastopankki.fi/",
     "origins": [
       "https://www.saastopankki.fi",
-      "https://verkkopankki.saastopankki.fi"
+      "https://verkkopankki.saastopankki.fi",
+      "https://tunnistus.saastopankki.fi"
     ],
     "domains": [
       "saastopankki.fi"
@@ -178,7 +188,8 @@
     "origins": [
       "https://www.omasp.fi",
       "https://www4.omasp.fi",
-      "https://verkkopankki.omasp.fi"
+      "https://verkkopankki.omasp.fi",
+      "https://tunnistus.omasp.fi"
     ],
     "domains": [
       "omasp.fi"
@@ -213,6 +224,28 @@
     ],
     "brands": [
       "poliisi"
+    ]
+  },
+  {
+    "name": "Telia-tunnistus",
+    "home": "https://tunnistus.telia.fi/",
+    "showInList": false,
+    "origins": [
+      "https://tunnistus.telia.fi"
+    ],
+    "domains": [
+      "tunnistus.telia.fi"
+    ]
+  },
+  {
+    "name": "Megical-tunnistus",
+    "home": "https://auth-prod.megical.com/",
+    "showInList": false,
+    "origins": [
+      "https://auth-prod.megical.com"
+    ],
+    "domains": [
+      "auth-prod.megical.com"
     ]
   }
 ]

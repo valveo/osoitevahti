@@ -28,7 +28,7 @@ async function updateStatus() {
     : await api.tabs.sendMessage(tab.id, { type: "verdict" }).catch(() => null);
   if (current !== revision) return;
   document.querySelector("h2").hidden = false;
-  for (const service of services) {
+  for (const service of services.filter(item => item.showInList !== false)) {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.textContent = service.name;
@@ -47,13 +47,13 @@ async function updateStatus() {
   } catch {}
   if (isBlocked(hostname, parseBlocklist(data.blocklist))) {
     result = { status: "warning", reason: "blocklist", host: result.host };
-  } else if (result.status === "unknown" && verdict?.level === "suspicious") {
+  } else if ((result.status === "unknown" || result.status === "related") && verdict?.level === "suspicious") {
     result = { status: "warning", reason: "page", service: verdict.service, host: result.host };
   }
   const name = result.service?.name;
   const labels = {
     verified: `Varmennettu asiointiosoite · ${name}`,
-    related: `Organisaation oma verkkotunnus · ${name}`,
+    related: `Organisaation muu osoite · ${name}`,
     unknown: "Osoitetta ei ole varmennettu",
   };
   const warnings = {
@@ -66,7 +66,7 @@ async function updateStatus() {
   };
   labels.warning = warnings[result.reason] ?? "Varoitus: tarkista osoite";
   const notes = {
-    related: "Osoite kuuluu organisaation verkkotunnukseen, mutta sitä ei ole listattu asiointipalveluksi.",
+    related: "Osoite kuuluu organisaation verkkotunnukseen, mutta se ei ole varmennettu asiointiosoite. Syötä tunnuksia vain osoitteissa, joissa merkki on vihreä.",
     warning: "Älä kirjaudu tai anna tietojasi. Avaa palvelu alla olevista linkeistä.",
   };
   const reasonNotes = {
