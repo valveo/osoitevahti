@@ -47,7 +47,7 @@ async function updateStatus() {
   } catch {}
   if (isBlocked(hostname, parseBlocklist(data.blocklist))) {
     result = { status: "warning", reason: "blocklist", host: result.host };
-  } else if (result.status === "unknown" && verdict?.level === "suspicious") {
+  } else if ((result.status === "unknown" || result.status === "related") && verdict?.level === "suspicious") {
     result = { status: "warning", reason: "page", service: verdict.service, host: result.host };
   }
   const name = result.service?.name;

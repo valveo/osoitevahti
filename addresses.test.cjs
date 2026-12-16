@@ -39,6 +39,8 @@ for (const [url, status] of [
   ["https://tunnistus.telia.fi/", "verified"],
   ["https://auth-prod.megical.com/", "verified"],
   ["https://www.telia.com/", "unknown"],
+  ["https://www.telia.fi/", "unknown"],
+  ["https://other.megical.com/", "unknown"],
   ["https://www.alandsbanken.ax/", "related"],
   ["https://www.SUOMI.fi:443/etusivu", "verified"],
   ["https://tunnistautuminen.suomi.fi/idp/profile/SAML2/Redirect/SSO", "verified"],

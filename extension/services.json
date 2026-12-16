@@ -234,7 +234,7 @@
       "https://tunnistus.telia.fi"
     ],
     "domains": [
-      "telia.fi"
+      "tunnistus.telia.fi"
     ]
   },
   {
@@ -245,7 +245,7 @@
       "https://auth-prod.megical.com"
     ],
     "domains": [
-      "megical.com"
+      "auth-prod.megical.com"
     ]
   }
 ]

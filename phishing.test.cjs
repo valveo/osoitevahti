@@ -45,7 +45,14 @@ for (const [name, page, level] of [
   ["Blocked domain written as a URL", { url: "https://tunnettu-huijaus.test/" }, "blocked"],
   // Pages that must stay quiet
   ["Real Nordea netbank", { ...nordeaKit, url: "https://netbank.nordea.fi/login/" }, "trusted"],
-  ["Real Kela subdomain", { ...nordeaKit, url: "https://asiointi.kela.fi/", title: "OmaKela" }, "trusted"],
+  ["Kela login on Kela's own subdomain", {
+    url: "https://asiointi.kela.fi/", title: "OmaKela", formText: "Kela Tunnistaudu Henkilötunnus Kirjaudu",
+    bodyText: "Kela asiointi. Tunnistaudu pankkitunnuksilla tai mobiilivarmenteella.", hasPassword: false }, "unknown"],
+  ["Nordea's own campaign site on nordea.com", { ...nordeaKit, url: "https://kampanja.nordea.com/" }, "unknown"],
+  ["OP kit on a subdomain of a listed organisation", {
+    url: "https://userpages.nordea.com/op/", title: "OP", formText: "OP-tunnukset Käyttäjätunnus Salasana Tunnistaudu",
+    hasPassword: true }, "suspicious"],
+  ["Nordea kit on an unlisted telia.fi host", { ...nordeaKit, url: "https://sivut.telia.fi/nordea/" }, "suspicious"],
   ["Generic login page", {
     url: "https://forum.example.com/login", title: "Keskustelupalsta", formText: "Käyttäjätunnus Salasana Kirjaudu",
     bodyText: "Tervetuloa keskustelemaan", hasPassword: true }, "unknown"],

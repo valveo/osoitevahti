@@ -80,10 +80,14 @@
     }
 
     const address = checkAddress(url.href, services);
-    // Pages on the services' own domains are judged by the badge alone.
-    if (address.status === "verified" || address.status === "related") {
+    // Only the listed service origins skip the page check. Other hosts on an
+    // organisation's domain (user content, campaign sites, subdomain takeovers)
+    // are still checked, but the organisation's own name does not count there.
+    if (address.status === "verified") {
       return { level: "trusted", score: 0, reasons: [], service: address.service };
     }
+    const owner = address.status === "related" ? address.service : undefined;
+    const others = owner ? services.filter(item => item !== owner) : services;
 
     // Title and headings are page-wide; the form text is what surrounds the credential fields.
     const title = normalize([page.title, page.headings].join(" "));
@@ -99,9 +103,9 @@
     let service = address.status === "warning" ? address.service : undefined;
     if (service) add("lookalike", 50);
 
-    const inForm = services.filter(item => mentions(form, item));
-    const inTitle = services.filter(item => mentions(title, item));
-    const inBody = services.filter(item => mentions(body, item));
+    const inForm = others.filter(item => mentions(form, item));
+    const inTitle = others.filter(item => mentions(title, item));
+    const inBody = others.filter(item => mentions(body, item));
     const brandPoints = (inForm.length ? 25 : 0) + (inTitle.length ? 20 : 0);
     if (brandPoints) add("brand", Math.min(brandPoints, 35));
     else if (inBody.length) add("brand", 5);
@@ -111,7 +115,7 @@
     const mentioned = new Set([...inForm, ...inTitle, ...inBody]);
     if (mentioned.size >= 4) {
       add("selector", 20);
-      service ??= services.find(item => item.name === "Suomi.fi") ?? inBody[0];
+      service ??= others.find(item => item.name === "Suomi.fi") ?? inBody[0];
     }
     service ??= inBody[0];
 
