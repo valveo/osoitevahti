@@ -87,7 +87,29 @@
       return { level: "trusted", score: 0, reasons: [], service: address.service };
     }
     const owner = address.status === "related" ? address.service : undefined;
-    const others = owner ? services.filter(item => item !== owner) : services;
+
+    // Does a credential form send its data off this site, or on an organisation's
+    // domain, off the organisation's own domains?
+    const site = siteOf(hostname);
+    const sendsAway = (page.formActions ?? []).some(action => {
+      try {
+        const target = new URL(action, url);
+        if (!/^https?:$/.test(target.protocol)) return false;
+        if (owner) {
+          const check = checkAddress(target.href, services);
+          return check.service !== owner || (check.status !== "verified" && check.status !== "related");
+        }
+        return siteOf(target.hostname) !== site;
+      } catch {
+        return false;
+      }
+    });
+
+    // On another host of the organisation its own name is normal, unless the
+    // page also has a strong sign of a takeover: credentials sent off the
+    // organisation's domains or asked for over an unencrypted connection.
+    const takeover = owner && (sendsAway || (url.protocol === "http:" && page.hasPassword));
+    const others = owner && !takeover ? services.filter(item => item !== owner) : services;
 
     // Title and headings are page-wide; the form text is what surrounds the credential fields.
     const title = normalize([page.title, page.headings].join(" "));
@@ -126,15 +148,7 @@
     if (isIpAddress(hostname)) add("ip", 20);
     else if (hostingSuffixes.some(suffix => onSuffix(hostname, suffix))) add("hosting", 20);
     if (url.protocol === "http:" && page.hasPassword) add("insecure", 10);
-    const site = siteOf(hostname);
-    if ((page.formActions ?? []).some(action => {
-      try {
-        const target = new URL(action, url);
-        return /^https?:$/.test(target.protocol) && siteOf(target.hostname) !== site;
-      } catch {
-        return false;
-      }
-    })) add("crossSite", 10);
+    if (sendsAway) add("crossSite", 10);
 
     // Without a service it could be imitating, a login page is just a login page.
     const level = service && score >= THRESHOLD ? "suspicious" : "unknown";

@@ -48,7 +48,15 @@ for (const [name, page, level] of [
   ["Kela login on Kela's own subdomain", {
     url: "https://asiointi.kela.fi/", title: "OmaKela", formText: "Kela Tunnistaudu Henkilötunnus Kirjaudu",
     bodyText: "Kela asiointi. Tunnistaudu pankkitunnuksilla tai mobiilivarmenteella.", hasPassword: false }, "unknown"],
-  ["Nordea's own campaign site on nordea.com", { ...nordeaKit, url: "https://kampanja.nordea.com/" }, "unknown"],
+  ["Nordea's own login form on nordea.com posting to Nordea", {
+    ...nordeaKit, url: "https://kampanja.nordea.com/", formActions: ["https://identify.nordea.com/login"] }, "unknown"],
+  ["Nordea's own page on nordea.com posting to itself", {
+    ...nordeaKit, url: "https://kampanja.nordea.com/", formActions: ["/login"] }, "unknown"],
+  ["Nordea kit on a taken-over nordea.com subdomain", { ...nordeaKit, url: "https://test.nordea.com/" }, "suspicious"],
+  ["Nordea kit on nordea.com over http", { ...nordeaKit, url: "http://test.nordea.com/", formActions: [] }, "suspicious"],
+  ["Ålandsbanken kit on alandsbanken.ax posting away", {
+    url: "https://test.alandsbanken.ax/", title: "Ålandsbanken", formText: "Ålandsbanken Käyttäjätunnus Tunnusluku",
+    hasPassword: true, formActions: ["https://collector.example/p"] }, "suspicious"],
   ["OP kit on a subdomain of a listed organisation", {
     url: "https://userpages.nordea.com/op/", title: "OP", formText: "OP-tunnukset Käyttäjätunnus Salasana Tunnistaudu",
     hasPassword: true }, "suspicious"],
