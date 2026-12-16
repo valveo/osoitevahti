@@ -72,8 +72,12 @@ async function assess(message, sender) {
   const page = { ...(message.page ?? {}), url };
   const result = assessPage(page, data.services, data.blocked);
   if (tabId !== undefined && (result.level === "suspicious" || result.level === "blocked")) {
-    flagged.set(tabId, sender.tab?.url ?? url);
-    setBadge(tabId, "warning");
+    // The tab may have moved on while the page was being judged.
+    const tab = await api.tabs.get(tabId).catch(() => null);
+    if (tab && tab.url === sender.tab?.url) {
+      flagged.set(tabId, tab.url);
+      setBadge(tabId, "warning");
+    }
   }
   const service = result.service && { name: result.service.name, home: result.service.home };
   return { level: result.level, score: result.score, reasons: result.reasons, service };

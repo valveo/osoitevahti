@@ -46,7 +46,10 @@
     }
     const parts = [area.innerText];
     for (const element of area.querySelectorAll("input, button, img, [aria-label], [title]")) {
-      parts.push(element.placeholder, element.value && element.type === "submit" ? element.value : "",
+      // Only the caption of a submit button is read; values typed into fields are never read.
+      const caption = element instanceof HTMLInputElement && (element.type === "submit" || element.type === "button")
+        ? element.value : "";
+      parts.push(element.placeholder, caption,
         element.getAttribute("aria-label"), element.getAttribute("title"), element.getAttribute("alt"));
       const src = element.getAttribute("src");
       if (src && !src.startsWith("data:")) parts.push(src.split(/[?#]/)[0].split("/").pop());
@@ -180,13 +183,42 @@
 
   const warns = result => result?.level === "suspicious" || result?.level === "blocked";
 
-  document.addEventListener("focusin", event => {
-    const field = event.composedPath?.()[0] ?? event.target;
-    if (dismissed || open || !isCredentialField(field)) return;
-    assess(true).then(result => {
+  // Until the page has been judged, typing, pasting or dropping text into a
+  // credential field is held back, so the warning always comes before the
+  // first character. The check is local and normally takes a few milliseconds;
+  // after two seconds without an answer the field is released.
+  let checking = null;
+  const targetOf = event => event.composedPath?.()[0] ?? event.target;
+  const fresh = () => verdict && verdictUrl === location.href;
+
+  function check(field) {
+    if (checking) return checking;
+    const timeout = new Promise(resolve => setTimeout(resolve, 2000, null));
+    checking = Promise.race([assess(true).catch(() => null), timeout]).then(result => {
+      checking = null;
       if (warns(result)) showWarning(result, field);
-    }).catch(() => {});
+      return result;
+    });
+    return checking;
+  }
+
+  document.addEventListener("focusin", event => {
+    const field = targetOf(event);
+    if (dismissed || open || !isCredentialField(field)) return;
+    // A verdict made in advance is shown at once, before any key can be pressed.
+    if (fresh() && warns(verdict)) showWarning(verdict, field);
+    else check(field);
   }, true);
+
+  function holdInput(event) {
+    if (dismissed || !isCredentialField(targetOf(event))) return;
+    if (open || checking) event.preventDefault();
+    if (!open && !checking && fresh() && warns(verdict)) {
+      event.preventDefault();
+      showWarning(verdict, targetOf(event));
+    }
+  }
+  for (const type of ["beforeinput", "paste", "drop"]) document.addEventListener(type, holdInput, true);
 
   // Password managers can fill a form without focusing it: stop a known-bad submit.
   document.addEventListener("submit", event => {
@@ -209,9 +241,22 @@
     else document.addEventListener("DOMContentLoaded", show, { once: true });
   }).catch(() => {});
 
+  // Pages are judged in advance as soon as a credential field exists, also when
+  // a single-page app adds the form later, so the focus usually finds a verdict ready.
+  let scheduled = false;
   function prefetch() {
-    if (credentialFields().length) assess(true).catch(() => {});
+    scheduled = false;
+    if (!fresh() && !checking && credentialFields().length) assess(true).catch(() => {});
   }
-  if (document.readyState === "complete") prefetch();
-  else window.addEventListener("load", () => setTimeout(prefetch, 500), { once: true });
+  function schedule() {
+    if (scheduled || fresh()) return;
+    scheduled = true;
+    setTimeout(prefetch, 300);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule, { once: true });
+  else schedule();
+  window.addEventListener("load", schedule, { once: true });
+  const observe = () => new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.documentElement) observe();
+  else document.addEventListener("DOMContentLoaded", observe, { once: true });
 })();
