@@ -1,12 +1,16 @@
 {
   "manifest_version": 3,
   "name": "Osoitevahti",
-  "version": "0.3.0",
-  "description": "Tarkistaa pankkien ja viranomaisten verkkosivuosoitteita paikallisesti.",
+  "version": "0.4.0",
+  "description": "Tarkistaa pankkien ja viranomaisten osoitteet ja varoittaa, ennen kuin syötät tunnuksia huijaussivulle. Kaikki tarkistetaan paikallisesti.",
   "minimum_chrome_version": "137",
   "browser_specific_settings": {
     "gecko": {
-      "strict_min_version": "129.0"
+      "id": "osoitevahti@valveo.github.io",
+      "strict_min_version": "129.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "permissions": [
@@ -17,10 +21,19 @@
     "scripts": [
       "integrity.js",
       "addresses.js",
+      "blocklist.js",
+      "phishing.js",
       "background.js"
     ],
     "service_worker": "background.js"
   },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
   "action": {
     "default_title": "Osoitevahti",
     "default_popup": "popup.html"

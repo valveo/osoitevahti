@@ -7,8 +7,11 @@ require("./extension/integrity.js");
 const read = name => fs.readFileSync(path.join(__dirname, "extension", name));
 const index = JSON.parse(read("integrity.json"));
 
-test("Signed services match the bundled list", async () => {
-  assert.deepEqual(await verifyPackage(read), JSON.parse(read("services.json")));
+test("Signed services and block list match the bundled files", async () => {
+  assert.deepEqual(await verifyPackage(read), {
+    services: JSON.parse(read("services.json")),
+    blocklist: JSON.parse(read("blocklist.json")),
+  });
 });
 
 for (const file of Object.keys(index.files)) {
