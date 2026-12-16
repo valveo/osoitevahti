@@ -174,7 +174,8 @@
     "home": "https://www.saastopankki.fi/",
     "origins": [
       "https://www.saastopankki.fi",
-      "https://verkkopankki.saastopankki.fi"
+      "https://verkkopankki.saastopankki.fi",
+      "https://tunnistus.saastopankki.fi"
     ],
     "domains": [
       "saastopankki.fi"

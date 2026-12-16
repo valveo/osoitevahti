@@ -34,6 +34,7 @@ for (const [url, status] of [
   ["https://saml-idp.op.fi/", "verified"],
   ["https://kirjaudu.aktia.fi/", "verified"],
   ["https://oidc.auth.poppankki.fi/", "verified"],
+  ["https://tunnistus.saastopankki.fi/", "verified"],
   ["https://www.aktia.com/en/investors", "related"],
   ["https://assets.alandsbanken.com/pdf/e-ID_guide.pdf", "related"],
   ["https://www.alandsbanken.ax/", "related"],
